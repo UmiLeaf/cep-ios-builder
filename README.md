@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
-  <img alt="C:Ep iOS Builder - Official Steam-verified ARM64 AOT cloud compiler" src="docs/banner-light.svg">
-</picture>
+![C:Ep iOS Builder](docs/banner.png)
 
 [![Build Status](https://github.com/UmiLeaf/cep-ios-builder/actions/workflows/build-ipa.yml/badge.svg)](https://github.com/UmiLeaf/cep-ios-builder/actions/workflows/build-ipa.yml)
 ![Version 1.19 (Build 39)](https://img.shields.io/badge/version-1.19_(build_39)-1C1F24?style=flat-square&labelColor=FF7A00)
@@ -10,7 +7,26 @@
 [Русский](#сборка-на-русском) | [English](#how-to-build)
 
 GitHub Actions cloud builder that compiles your legitimate Steam copy of **Casualties: Unknown** (AppID `4576490`) into an unsigned iOS ARM64 Metal IL2CPP `.ipa` (`1.19`, build `39`).
-This repository ships zero game assets, zero Steam binaries, zero decompiled C# source files, and zero prebuilt `.ipa` files.
+This repository distributes zero copyrighted game assets, zero Steam binaries, zero decompiled C# source files, and zero prebuilt `.ipa` files.
+
+---
+
+## iOS Gameplay Preview
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/ios_pod_flashlight.jpg" alt="C:Ep iOS Pod Flashlight Lighting" />
+      <br />
+      <sub>Pod exploration with Metal 2D directional lighting and touch HUD (v1.19, iPhone).</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/ios_corridor_controls.jpg" alt="C:Ep iOS Virtual Joystick & Touch Controls" />
+      <br />
+      <sub>Facility sprint with virtual movement stick and adapted mobile layout (v1.19, iPhone).</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -64,7 +80,7 @@ flowchart LR
      3. Запусти воркфлоу с `auth_mode = secrets` (если используется одноразовый 5-значный код из письма или аутентификатора, впиши его в `steam_guard_code`, иначе просто подтверди вход в приложении Steam).
 
 ### Шаг 3. Скачивание и установка на iPhone / iPad
-1. Подожди завершения пайплайна на раннере `macos-15` (обычно 15-25 минут).
+1. Подожди завершения пайплайна на раннере `macos-15` (обычно 12-20 минут).
 2. На странице завершенного запуска в блоке **Artifacts** скачай **`CEp-AOT-1.19-iOS-Unsigned`**.
 3. Распакуй архив, чтобы достать `CEp AOT 1.19.ipa`, и подпиши/установи его своим сертификатом через **SideStore**, **AltStore**, **Sideloadly**, **Feather** или **ESign**.
 
@@ -83,7 +99,7 @@ Click **Fork** to copy this repository into your GitHub account.
    - **`secrets`:** Add `STEAM_USERNAME` and `STEAM_PASSWORD` (and optionally `STEAM_WEB_API_KEY` + `STEAM_ID64`) under **Settings -> Secrets and variables -> Actions**, then run with `auth_mode = secrets` (optionally filling `steam_guard_code` for 5-character Email/TOTP 2FA).
 
 ### Step 3: Download & Sideload
-1. Wait for the `macos-15` job to finish (~15-25 minutes).
+1. Wait for the `macos-15` job to finish (~12-20 minutes).
 2. Download the **`CEp-AOT-1.19-iOS-Unsigned`** artifact from the run summary.
 3. Extract `CEp AOT 1.19.ipa` and sideload/sign it with **SideStore**, **AltStore**, **Sideloadly**, **Feather**, or **ESign**.
 
@@ -102,8 +118,9 @@ Click **Fork** to copy this repository into your GitHub account.
 | `patches/` | Encrypted mobile assembly pack (`3.8 MB`), iOS Metal donor shader bundle (`2.5 MB`), and mobile locale overrides (`16 KB`). |
 | `native/` | iOS `Info.plist`, `UnityFramework` headers, and 12 adapted Unity Trampoline sources (`iOSHapticsBridge.mm`, `UnityAppController.mm`, `main.mm`). |
 | `assets/AppIcons/` | iPhone and iPad app icon PNG set. |
+| `docs/` | Official Steam art header banner and iOS gameplay preview screenshots. |
 
 ## Credits & Legal
 
-*Casualties: Unknown* is developed and published by **Orsoniks**. Purchase the game on [Steam](https://store.steampowered.com/app/4576490) to support the creator.
-Builder scripts and native shims are licensed under the [MIT License](LICENSE).
+*Casualties: Unknown* and the original promotional artwork in `docs/banner.png` are created and owned by **Orsoniks**. Purchase the game on [Steam](https://store.steampowered.com/app/4576490) to support the creator.
+All builder scripts, CI workflows, and native iOS shims in this repository are licensed under the [MIT License](LICENSE).

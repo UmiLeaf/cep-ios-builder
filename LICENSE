@@ -1,6 +1,6 @@
-MIT License (Builder Scripts, Native Shims & Tooling)
+MIT License
 
-Copyright (c) 2026 C:Ep iOS Builder Contributors
+Copyright (c) 2026 UmiLeaf
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Notice on Third-Party & Game Assets:
-"Casualties: Unknown" (Steam AppID 4576490) is copyright Orsoniks.
-This repository distributes ZERO copyrighted game assets, ZERO Steam binaries,
-ZERO plaintext decompiled game source code, and ZERO prebuilt .ipa packages.
-All game content is downloaded directly from Steam's official CDN by the
-legitimate license holder during workflow execution.
