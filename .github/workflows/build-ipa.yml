@@ -1,0 +1,149 @@
+name: Build C:Ep (Casualties Unknown iOS AOT)
+
+on:
+  workflow_dispatch:
+    inputs:
+      auth_mode:
+        description: "Steam auth mode: 'qr' (scan QR in Actions log, no password needed) or 'secrets' (uses STEAM_USERNAME + STEAM_PASSWORD repository secrets)"
+        type: choice
+        default: qr
+        options:
+          - qr
+          - secrets
+      steam_guard_code:
+        description: "Optional 5-character Steam Guard Email / TOTP code (only for auth_mode=secrets if not using mobile push approval)"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios-ipa:
+    name: Verify Official Steam Copy & Build iOS IPA
+    runs-on: macos-14
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout builder repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 and asset dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install UnityPy and Pillow
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "UnityPy>=1.10,<2.0" Pillow
+
+      - name: Cache Unity 2022.3.62f3 iOS Support (macOS ARM64 toolchain + IL2CPP)
+        id: cache-unity-ios
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ios_support
+          key: unity-ios-support-2022.3.62f3-v1
+
+      - name: Download & extract Unity 2022.3.62f3 iOS Support
+        if: steps.cache-unity-ios.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          UNITY_URL="https://download.unity3d.com/download_unity/96770f904ca7/LinuxEditorTargetInstaller/UnitySetup-iOS-Support-for-Editor-2022.3.62f3.tar.xz"
+          curl -fL --retry 3 --retry-delay 5 -o "$RUNNER_TEMP/unity_ios.tar.xz" "$UNITY_URL"
+          rm -rf "$RUNNER_TEMP/ios_support"
+          mkdir -p "$RUNNER_TEMP/ios_support"
+          tar -xJf "$RUNNER_TEMP/unity_ios.tar.xz" \
+            -C "$RUNNER_TEMP/ios_support" \
+            --strip-components=5 \
+            ./Editor/Data/PlaybackEngines/iOSSupport
+          rm -f "$RUNNER_TEMP/unity_ios.tar.xz"
+          ls -la "$RUNNER_TEMP/ios_support/Trampoline/Libraries/libiPhone-lib.a" \
+                 "$RUNNER_TEMP/ios_support/il2cpp/build/deploy_arm64/il2cpp"
+
+      - name: Download official Casualties Unknown depot via Steam (AppID 4576490)
+        env:
+          AUTH_MODE: ${{ inputs.auth_mode }}
+          STEAM_GUARD_CODE: ${{ inputs.steam_guard_code }}
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
+        run: |
+          set -euo pipefail
+          DD_URL="https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_3.4.0/DepotDownloader-macos-arm64.zip"
+          rm -rf "$RUNNER_TEMP/depot_dl" "$RUNNER_TEMP/steam_game"
+          mkdir -p "$RUNNER_TEMP/depot_dl" "$RUNNER_TEMP/steam_game"
+          curl -fL --retry 3 -o "$RUNNER_TEMP/depot_dl/dd.zip" "$DD_URL"
+          unzip -q -o "$RUNNER_TEMP/depot_dl/dd.zip" -d "$RUNNER_TEMP/depot_dl"
+          DD_BIN="$(find "$RUNNER_TEMP/depot_dl" -name "DepotDownloader" -type f | head -n 1)"
+          if [ -z "$DD_BIN" ]; then
+            echo "ERROR: DepotDownloader binary not found after unzip." >&2
+            exit 1
+          fi
+          xattr -cr "$RUNNER_TEMP/depot_dl" 2>/dev/null || true
+          chmod +x "$DD_BIN"
+
+          echo "============================================================"
+          echo "Steam AppID 4576490 License Check & Official Depot Download"
+          echo "Auth mode: $AUTH_MODE"
+          echo "============================================================"
+
+          if [ "$AUTH_MODE" = "qr" ]; then
+            echo "Open Steam Mobile App -> Scan QR Code shown below in live logs."
+            script -q /dev/null "$DD_BIN" \
+              -app 4576490 \
+              -os windows \
+              -osarch 64 \
+              -dir "$RUNNER_TEMP/steam_game" \
+              -qr </dev/null
+          else
+            if [ -z "${STEAM_USERNAME:-}" ] || [ -z "${STEAM_PASSWORD:-}" ]; then
+              echo "ERROR: auth_mode=secrets requires STEAM_USERNAME and STEAM_PASSWORD GitHub Secrets." >&2
+              exit 1
+            fi
+            if [ -n "${STEAM_GUARD_CODE:-}" ]; then
+              printf '%s\n' "$STEAM_GUARD_CODE" | script -q /dev/null "$DD_BIN" \
+                -app 4576490 \
+                -os windows \
+                -osarch 64 \
+                -dir "$RUNNER_TEMP/steam_game" \
+                -username "$STEAM_USERNAME" \
+                -password "$STEAM_PASSWORD"
+            else
+              echo "If Steam Guard Mobile push is enabled, approve login in your Steam Mobile App."
+              script -q /dev/null "$DD_BIN" \
+                -app 4576490 \
+                -os windows \
+                -osarch 64 \
+                -dir "$RUNNER_TEMP/steam_game" \
+                -username "$STEAM_USERNAME" \
+                -password "$STEAM_PASSWORD" </dev/null
+            fi
+          fi
+
+      - name: Run 6-Stage Anti-Piracy Verification & Build iOS AOT IPA
+        env:
+          STEAM_WEB_API_KEY: ${{ secrets.STEAM_WEB_API_KEY }}
+          STEAM_ID64: ${{ secrets.STEAM_ID64 }}
+        run: |
+          set -euo pipefail
+          chmod +x scripts/build_ios_macos.sh
+          bash scripts/build_ios_macos.sh \
+            --pc-dir "$RUNNER_TEMP/steam_game" \
+            --ios-support "$RUNNER_TEMP/ios_support" \
+            --work-dir "$RUNNER_TEMP/build_work" \
+            --out-ipa "$GITHUB_WORKSPACE/CEp AOT 1.19.ipa"
+
+      - name: Upload Unsigned iOS IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CEp-AOT-1.19-iOS-Unsigned
+          path: CEp AOT 1.19.ipa
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Cleanup downloaded Steam depot & intermediate build artifacts
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/steam_game" "$RUNNER_TEMP/build_work" "$RUNNER_TEMP/depot_dl"
+          rm -f "$GITHUB_WORKSPACE/CEp AOT 1.19.ipa"

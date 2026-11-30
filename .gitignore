@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.ipa
+*.app/
+*.o
+*.a
+build_work/
+steam_game/
+ios_support/
+.DS_Store
+*.bak*
+tmp/

@@ -1,0 +1,35 @@
+name: Build Issue Report
+description: Report a GitHub Actions build or installation issue (for legitimate Steam license holders).
+title: "[Build]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: auth_mode
+    attributes:
+      label: Steam authentication mode
+      options:
+        - qr
+        - secrets
+    validations:
+      required: true
+  - type: input
+    id: ios_device
+    attributes:
+      label: Device and iOS version
+      placeholder: "iPhone 14 Pro, iOS 17.6"
+    validations:
+      required: true
+  - type: input
+    id: failed_step
+    attributes:
+      label: Failed workflow step or sideload tool
+      placeholder: "Run 6-Stage Anti-Piracy Verification & Build iOS AOT IPA"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log excerpt (never paste passwords or Steam tokens)
+      render: shell
+    validations:
+      required: true

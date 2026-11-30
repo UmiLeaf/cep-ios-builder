@@ -1,0 +1,86 @@
+{
+  "EN.json": {
+    "main": {
+      "jetpackdsc": "A device worn as a backpack which uses jets to propel the wearer through the air. Has limited fuel and will be impaired while wet. Push the joystick up or hold jump to use. It also has a little pocket to store things inside."
+    },
+    "buildings": {
+      "climbingropeextendeddsc": "Extended length of sturdy rope. Push the joystick up near it to start climbing."
+    },
+    "other": {
+      "char1quirks": "[NARCOLEPTIC] - Your sleep cycle is much shorter, but you don't feel the negative effects of sleeping on rough surfaces.\n[STATURE] - You're tiny!\n[ADAPTED_EYES] - You see better and light sources extend farther.\n[SEMI_HERBIVORE] - Meat makes you slightly sick and gives less nutrition.\n[SCRAWNY] - All STR and RES gain is halved.\n[MARKSMAN] - You can load shotguns directly using an ammo box, use quick action buttons to handle firearms and see the ammo count.\n[STRONG_FACADE] - It'll take more to break you mentally. You aren't one to be affectionate, unless you really need it.\n[CANINE] - Your stomach doesn't play well with theobromine.",
+      "gamesetalwaysexpanddsc": "If on, you will always see expanded item descriptions when selecting an item, without holding a finger on it",
+      "gamesettogglelabelsdsc": "If on, item labels will be toggled on or off when the button is tapped, instead of having to be held down",
+      "bandageMinigameGuide": "Touch and drag the dressing around the limb with your finger to bandage.",
+      "lockpickMinigameGuide": "Tap anywhere on the arch with your finger to try picking the lock.\nThe closer to the spot, the further it will turn.\nBe careful not to break your claws.",
+      "minigameExitGuide": "Hold here or tap Pause in the corner to exit",
+      "discretionwarning": "This game contains depictions of violence, self harm and general misery\n\nSome content may affect photosensitive players\n\n<color=\"grey\">Tap the screen to continue",
+      "tutbasic3": "Please walk towards the Training Armature Device using the movement stick on the left.",
+      "tutbasic4": "Again. Move the joystick to the right.",
+      "tutbasic6": "Tap the jump button on the right to jump. Hold to jump higher. You can jump off of walls too.",
+      "tutbasic10": "Item interactions are done by double-tapping and holding (or using the RMB button on the right). Double-tap yourself and hold to open inventory; tap away to close.",
+      "tutbasic11": "Here's something for you to play with. Double-tap the item and, holding your finger on the second tap, drag it onto yourself and into an inventory slot. You can also hold the RMB button on the right to drag. Hold the inspect button to highlight nearby items.",
+      "tutbasic18": "Certain tools are usable from your \"Main hand\". Put the rake there and try swinging it by tapping the screen or using the attack button.",
+      "tutbasic20": "You can also quickly swap whatever is in your hands by tapping the hand swap button on the right. Try it!",
+      "tutbasic21": "Doing things at range is also a very useful skill. Hold the throw button on the right to throw whatever is in your main hand. Aim for the target we just made!",
+      "tutbasic25": "Dig over to the other side. Tap the crouch button on the right or drag the joystick down to crouch.",
+      "tutbasic26": "Some conditions like pain or exhaustion take time to subside. Tap the speed up time button on the screen to make them pass faster.",
+      "tutbasic29": "Ouch! Your arm is hurt and bleeding! Let's inspect it. Open the health panel using the heart button on the top bar.",
+      "tutbasic30": "Tap the hurt limb to see more info.",
+      "tutbasic32": "Here's some dressing. Tap it with your finger (or hold the inspect button) to inspect details. It says \"Usable in health panel\".",
+      "tutbasic34": "Double-tap the dressing and, holding your finger (or holding the RMB button), drag it onto the damaged limb.",
+      "tutbasic35": "Time for some physical work. Drag your finger across the screen to wrap the dressing around! For testing purposes, it is infinite.",
+      "tutbasic46": "Look at that, it's stored inside! Now double-tap and hold the bag to pull the item back out.",
+      "tutbasic52": "Open the crafting menu by tapping the crafting button on your screen.",
+      "tutbasic54": "Recipes you can make are at the top of the list highlighted in white. Tap the rope recipe, then tap the rope icon in the top right.",
+      "tutbasic63": "You can tap either of the skills to learn more.",
+      "tutaid56": "You will learn most of this with experience. You will now be given some supplies. Bark at me using the bark button [BARK] when you are ready to move on.",
+      "tutaid60": "You need to hit the joint back into place. Gain some speed with your hand, then tap firmly over the joint on screen to strike it into place.",
+      "tutcraft6a": "You can label items for organizational purposes. Select the crafted bag on screen to open customization, and color it green (the third swatch from the left).",
+      "tutcraft7": "An important thing to note is that you can use items near you on the ground for crafting. Bark at me using the [BARK] button once you have fully absorbed this information.",
+      "tutcraft13": "Tap the flimsy knife you just crafted and press the star button to favourite it.",
+      "tutmove4": "Hold the crawl button on the right and use the joystick to crawl. You can still destroy blocks while prone."
+    }
+  },
+  "ru-RU.json": {
+    "main": {
+      "jetpackdsc": "Устройство в форме рюкзака, использующее реактивные двигатели для перемещения пользователя по воздуху. Имеет ограниченный запас топлива и работает с перебоями, если было погружено в жидкость. Для использования потяни джойстик вверх или зажми прыжок. Также имеет небольшой карман для хранения вещей."
+    },
+    "buildings": {
+      "climbingropeextendeddsc": "Длинный отрезок прочной верёвки. Направь джойстик вверх рядом с ней, чтобы начать подъём."
+    },
+    "other": {
+      "char1quirks": "[НАРКОЛЕПТИК] — Твой цикл сна намного короче, но ты не ощущаешь негативных эффектов от сна на жёстких поверхностях.\n[РОСТ] — Ты кроха!\n[АДАПТИРОВАННЫЕ_ГЛАЗА] — Ты лучше видишь, и свет от источников для тебя дальше.\n[ПОЛУТРАВОЯДНЫЙ] — Мясо вызывает у тебя легкую тошноту и меньше насыщает.\n[ТЩЕДУШНЫЙ] — Весь прирост STR и RES уменьшен вдвое.\n[СТРЕЛОК] — При использовании огнестрельного оружия можно заряжать дробовики напрямую из пачки патронов, пользоваться кнопками быстрого действия оружия и видеть количество патронов.\n[НЕПОКОЛЕБИМЫЙ] — Тебя сложнее сломить психологически. Ты не проявляешь нежности, кроме тех случаев, когда она тебе действительно нужна.\n[ПСОВЫЙ] — Твой желудок плохо усваивает теобромин.",
+      "gamesetalwaysexpanddsc": "Если включено, вы всегда увидите развёрнутые описания предметов при их выборе, даже без удерживания пальца на них",
+      "gamesettogglelabelsdsc": "Если включено, отображение предметов в виде иконок будет переключаться касанием кнопки меток, а не её удерживанием",
+      "bandageMinigameGuide": "Удерживай палец на экране и перетяни повязку вокруг конечности, чтобы наложить бинт.",
+      "lockpickMinigameGuide": "Коснись пальцем любого места на дуге, чтобы попытаться взломать замок.\nЧем ближе к искомому месту, тем дальше он повернётся.\nБудь осторожен, не сломай себе когти.",
+      "minigameExitGuide": "Удерживай здесь или нажми Паузу в углу для выхода",
+      "discretionwarning": "В этой игре присутствуют сцены насилия, членовредительства и страданий\n\nНекоторые элементы контента могут вызвать реакцию у светочувствительных игроков.\n\n<color=\"grey\">Коснитесь экрана пальцем, чтобы продолжить",
+      "tutbasic3": "Пожалуйста, подойди к тренировочному манипулятору, используя джойстик слева.",
+      "tutbasic4": "Ещё раз. Направь джойстик вправо.",
+      "tutbasic6": "Нажми кнопку прыжка справа, чтобы прыгать. Удерживай, чтобы прыгать выше. Также ты можешь отпрыгивать от стен.",
+      "tutbasic10": "Взаимодействие с предметами осуществляется двойным касанием с удержанием (или кнопкой ПКМ справа). Дважды коснись себя и удерживай палец, чтобы открыть инвентарь; коснись за его пределами, чтобы закрыть.",
+      "tutbasic11": "Вот тебе кое-что, с чем можно поиграться. Дважды коснись предмета и, удерживая палец на втором касании, перетащи его на себя, а затем в слот инвентаря. Также можно зажать кнопку ПКМ справа для перетаскивания. Удерживай палец на кнопке обзора, чтобы подсветить предметы.",
+      "tutbasic18": "Определёнными инструментами можно пользоваться из «Основной руки». Положи в неё грабли и попробуй поразмахивать ими, касаясь экрана пальцем или кнопкой атаки.",
+      "tutbasic20": "Ты также можешь быстро переложить вещи из одной руки в другую кнопкой смены рук справа. Попробуй!",
+      "tutbasic21": "Умение действовать на расстоянии тоже очень полезно. Зажми кнопку броска справа, чтобы метнуть предмет из основной руки. Попробуй попасть в мишень, которую мы только что создали!",
+      "tutbasic25": "Прокопай себе путь на другую сторону. Нажми кнопку приседания справа или потяни джойстик вниз, чтобы присесть.",
+      "tutbasic26": "Некоторые состояния, такие как боль или истощение, проходят далеко не сразу. Нажми кнопку ускорения времени на экране, чтобы они прошли быстрее.",
+      "tutbasic29": "Ай! Твоя рука повреждена и истекает кровью! Давай её осмотрим. Открой панель здоровья кнопкой с сердцем в верхней панели.",
+      "tutbasic30": "Коснись повреждённой конечности, чтобы увидеть больше информации.",
+      "tutbasic32": "Вот тебе повязка. Коснись её пальцем (или удерживай кнопку обзора), чтобы просмотреть сведения. Там будет написано «Используется в панели здоровья».",
+      "tutbasic34": "Дважды коснись повязки и, удерживая палец (или зажав кнопку ПКМ), перетащи её на повреждённую конечность.",
+      "tutbasic35": "Пора поработать руками. Проведи пальцем по экрану, наматывая повязку вокруг неё! В целях тестирования она бесконечна.",
+      "tutbasic46": "Ого, теперь он внутри! Теперь дважды коснись пакета с удержанием и вытащи предмет обратно.",
+      "tutbasic52": "Открой меню создания предметов, коснувшись кнопки ремесла на экране.",
+      "tutbasic54": "Готовые к изготовлению рецепты находятся в верхней части списка и выделены белым. Коснись рецепта верёвки, а затем иконки верёвки в правом верхнем углу.",
+      "tutbasic63": "Ты можешь коснуться любого из навыков, чтобы узнать больше.",
+      "tutaid56": "Многое из этого придёт с опытом. Сейчас тебе выдадут припасы. Подай голос кнопкой лая [ЛАЙ], когда будешь готов продолжить.",
+      "tutaid60": "Тебе нужно вправить сустав на своё место. Набери скорость рукой, а затем резко коснись сустава пальцем по экрану, чтобы вбить его с силой.",
+      "tutcraft6a": "Для удобства систематизации предметы можно помечать. Выбери созданный мешок пальцем в меню настройки и окрась его в зелёный (третий цвет слева).",
+      "tutcraft7": "Важно отметить, что для ремесла можно использовать предметы, лежащие рядом на земле. Подай голос кнопкой лая [ЛАЙ], как только полностью усвоишь эту информацию.",
+      "tutcraft13": "Коснись созданного ножа пальцем и нажми кнопку со звёздочкой, чтобы добавить его в избранное.",
+      "tutmove4": "Зажми кнопку ползания справа и направляй джойстик, чтобы ползти. Лёжа ты всё так же можешь разрушать блоки."
+    }
+  }
+}
