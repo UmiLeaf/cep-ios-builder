@@ -64,7 +64,7 @@ flowchart LR
      3. Запусти воркфлоу с `auth_mode = secrets` (если используется одноразовый 5-значный код из письма или аутентификатора, впиши его в `steam_guard_code`, иначе просто подтверди вход в приложении Steam).
 
 ### Шаг 3. Скачивание и установка на iPhone / iPad
-1. Подожди завершения пайплайна на раннере `macos-14` (обычно 15-25 минут).
+1. Подожди завершения пайплайна на раннере `macos-15` (обычно 15-25 минут).
 2. На странице завершенного запуска в блоке **Artifacts** скачай **`CEp-AOT-1.19-iOS-Unsigned`**.
 3. Распакуй архив, чтобы достать `CEp AOT 1.19.ipa`, и подпиши/установи его своим сертификатом через **SideStore**, **AltStore**, **Sideloadly**, **Feather** или **ESign**.
 
@@ -83,7 +83,7 @@ Click **Fork** to copy this repository into your GitHub account.
    - **`secrets`:** Add `STEAM_USERNAME` and `STEAM_PASSWORD` (and optionally `STEAM_WEB_API_KEY` + `STEAM_ID64`) under **Settings -> Secrets and variables -> Actions**, then run with `auth_mode = secrets` (optionally filling `steam_guard_code` for 5-character Email/TOTP 2FA).
 
 ### Step 3: Download & Sideload
-1. Wait for the `macos-14` job to finish (~15-25 minutes).
+1. Wait for the `macos-15` job to finish (~15-25 minutes).
 2. Download the **`CEp-AOT-1.19-iOS-Unsigned`** artifact from the run summary.
 3. Extract `CEp AOT 1.19.ipa` and sideload/sign it with **SideStore**, **AltStore**, **Sideloadly**, **Feather**, or **ESign**.
 
@@ -93,7 +93,7 @@ Click **Fork** to copy this repository into your GitHub account.
 
 | Path | Role |
 | :--- | :--- |
-| `.github/workflows/build-ipa.yml` | Cloud `macos-14` workflow: Valve depot fetch, Unity iOS toolchain cache, verification, build, artifact upload, and cleanup. |
+| `.github/workflows/build-ipa.yml` | Cloud `macos-15` workflow: Valve depot fetch, Unity iOS toolchain cache, verification, build, artifact upload, and cleanup. |
 | `scripts/verify_steam_legitimacy.py` | 6-stage anti-piracy gate, Authenticode validator, and authenticated decryptor. |
 | `scripts/prepare_ios_assets.py` | Asset conversion from verified Windows `CasualtiesUnknown_Data` to Metal shaders, RGBA32 textures, and mobile locales. |
 | `scripts/patch_macho_and_headers.py` | ARM64 Mach-O patcher for `SerializedFile::ReadMetadata<false/true>`. |

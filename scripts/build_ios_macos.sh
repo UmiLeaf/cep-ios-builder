@@ -29,7 +29,7 @@ if [ -z "$PC_DIR" ] || [ -z "$IOS_SUPPORT" ]; then
 fi
 
 if ! command -v xcrun >/dev/null 2>&1; then
-    echo "ERROR: xcrun / Xcode Command Line Tools are required (run on macos-14)." >&2
+    echo "ERROR: xcrun / Xcode Command Line Tools are required (run on macos-15)." >&2
     exit 1
 fi
 
