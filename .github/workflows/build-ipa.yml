@@ -132,13 +132,13 @@ jobs:
             --pc-dir "$RUNNER_TEMP/steam_game" \
             --ios-support "$RUNNER_TEMP/ios_support" \
             --work-dir "$RUNNER_TEMP/build_work" \
-            --out-ipa "$GITHUB_WORKSPACE/CEp AOT 1.19.ipa"
+            --out-ipa "$GITHUB_WORKSPACE/CEp AOT 1.20.ipa"
 
       - name: Upload Unsigned iOS IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CEp-AOT-1.19-iOS-Unsigned
-          path: CEp AOT 1.19.ipa
+          name: CEp-AOT-1.20-iOS-Unsigned
+          path: CEp AOT 1.20.ipa
           retention-days: 7
           if-no-files-found: error
 
@@ -146,4 +146,4 @@ jobs:
         if: always()
         run: |
           rm -rf "$RUNNER_TEMP/steam_game" "$RUNNER_TEMP/build_work" "$RUNNER_TEMP/depot_dl"
-          rm -f "$GITHUB_WORKSPACE/CEp AOT 1.19.ipa"
+          rm -f "$GITHUB_WORKSPACE/CEp AOT 1.20.ipa"

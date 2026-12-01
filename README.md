@@ -1,13 +1,33 @@
 ![C:Ep iOS Builder](docs/banner.png)
 
 [![Build Status](https://github.com/UmiLeaf/cep-ios-builder/actions/workflows/build-ipa.yml/badge.svg)](https://github.com/UmiLeaf/cep-ios-builder/actions/workflows/build-ipa.yml)
-![Version 1.19 (Build 39)](https://img.shields.io/badge/version-1.19_(build_39)-1C1F24?style=flat-square&labelColor=FF7A00)
+![Version 1.20 (Build 40)](https://img.shields.io/badge/version-1.20_(build_40)-1C1F24?style=flat-square&labelColor=FF690B)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1C1F24?style=flat-square)](LICENSE)
 
 [Русский](#сборка-на-русском) | [English](#how-to-build)
 
-GitHub Actions cloud builder that compiles your legitimate Steam copy of **Casualties: Unknown** (AppID `4576490`) into an unsigned iOS ARM64 Metal IL2CPP `.ipa` (`1.19`, build `39`).
+GitHub Actions cloud builder that compiles your legitimate Steam copy of **Casualties: Unknown** (AppID `4576490`) into an unsigned iOS ARM64 Metal IL2CPP `.ipa` (`1.20`, build `40`).
 This repository distributes zero copyrighted game assets, zero Steam binaries, zero decompiled C# source files, and zero prebuilt `.ipa` files.
+
+---
+
+## What's New in v1.20 (Build 40)
+
+- **Transparent Circular Touch Controls**: Combat and interaction buttons now render as transparent pixel-art rings with a subtle 1px pixel drop-shadow instead of dark filled squircles, paired with dynamic left/right hand-swap icon sprites (`body.handSlot`).
+- **Strict Monochrome + Accent Palette**: All touch widgets, top-bar active highlights, virtual gaze cursor, Settings controls, and HUD Layout Editor follow a unified Black / White / Orange (`#FF690B`) visual style.
+- **68x68 Pixel-Bevel Top Bar**: Inventory, Wound View, Flashlight, Free Look, and Pause buttons use crisp 9-slice square pixel tiles inspired by *Minecraft* x *Casualties: Unknown* with live orange state indicators.
+- **Native HUD Safe Area Slider**: Added **Safe Area (`mobile_safe_area`)** in Input settings so iPhone/iPad players can push edge-hugging game controls inward away from rounded corners and the Home Indicator (Wound button, Moodles, Craft button, Speed bar, Depth Meter, Holding HUD, Pinned Recipe, and Wound View side buttons).
+- **HUD Layout Editor Fixes**: Resolved initial zero-rect layout synchronization, toolbar button clipping on narrow aspect ratios, `Time.timeScale` preservation on exit, and updated live widget previews.
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/hud_v120_preview.png" alt="C:Ep v1.20 Pixel HUD Rework Preview" />
+      <br />
+      <sub>v1.20 touch HUD sprite atlas, transparent rings, dynamic hand-swap, and 9-slice top tiles (Black / White / #FF690B).</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -41,7 +61,7 @@ flowchart LR
     C --> E["deploy_arm64/il2cpp<br/>ARM64 C++ Codegen & Metadata"]
     D --> F["clang++ (iphoneos SDK)<br/>IL2CPP + Trampoline + Mach-O Patch"]
     E --> F
-    F --> G["Unsigned CEp AOT 1.19.ipa<br/>(GitHub Actions Artifact)"]
+    F --> G["Unsigned CEp AOT 1.20.ipa<br/>(GitHub Actions Artifact)"]
 ```
 
 ## Anti-Piracy & Anti-Crack Verification
@@ -81,8 +101,8 @@ flowchart LR
 
 ### Шаг 3. Скачивание и установка на iPhone / iPad
 1. Подожди завершения пайплайна на раннере `macos-15` (обычно 12-20 минут).
-2. На странице завершенного запуска в блоке **Artifacts** скачай **`CEp-AOT-1.19-iOS-Unsigned`**.
-3. Распакуй архив, чтобы достать `CEp AOT 1.19.ipa`, и подпиши/установи его своим сертификатом через **SideStore**, **AltStore**, **Sideloadly**, **Feather** или **ESign**.
+2. На странице завершенного запуска в блоке **Artifacts** скачай **`CEp-AOT-1.20-iOS-Unsigned`**.
+3. Распакуй архив, чтобы достать `CEp AOT 1.20.ipa`, и подпиши/установи его своим сертификатом через **SideStore**, **AltStore**, **Sideloadly**, **Feather** или **ESign**.
 
 ---
 
@@ -100,8 +120,8 @@ Click **Fork** to copy this repository into your GitHub account.
 
 ### Step 3: Download & Sideload
 1. Wait for the `macos-15` job to finish (~12-20 minutes).
-2. Download the **`CEp-AOT-1.19-iOS-Unsigned`** artifact from the run summary.
-3. Extract `CEp AOT 1.19.ipa` and sideload/sign it with **SideStore**, **AltStore**, **Sideloadly**, **Feather**, or **ESign**.
+2. Download the **`CEp-AOT-1.20-iOS-Unsigned`** artifact from the run summary.
+3. Extract `CEp AOT 1.20.ipa` and sideload/sign it with **SideStore**, **AltStore**, **Sideloadly**, **Feather**, or **ESign**.
 
 ---
 
@@ -118,7 +138,7 @@ Click **Fork** to copy this repository into your GitHub account.
 | `patches/` | Encrypted mobile assembly pack (`3.8 MB`), iOS Metal donor shader bundle (`2.5 MB`), and mobile locale overrides (`16 KB`). |
 | `native/` | iOS `Info.plist`, `UnityFramework` headers, and 12 adapted Unity Trampoline sources (`iOSHapticsBridge.mm`, `UnityAppController.mm`, `main.mm`). |
 | `assets/AppIcons/` | iPhone and iPad app icon PNG set. |
-| `docs/` | Official Steam art header banner and iOS gameplay preview screenshots. |
+| `docs/` | Official Steam art header banner, v1.20 pixel HUD rework preview, and iOS gameplay screenshots. |
 
 ## Credits & Legal
 

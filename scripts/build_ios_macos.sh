@@ -10,7 +10,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 PC_DIR="${PC_DIR:-}"
 IOS_SUPPORT="${IOS_SUPPORT:-}"
 WORK_DIR="${WORK_DIR:-$REPO_ROOT/build_work}"
-OUT_IPA="${OUT_IPA:-$REPO_ROOT/CEp AOT 1.19.ipa}"
+OUT_IPA="${OUT_IPA:-$REPO_ROOT/CEp AOT 1.20.ipa}"
 BINARY_NAME="CasualtiesUnknown"
 
 while [ $# -gt 0 ]; do
