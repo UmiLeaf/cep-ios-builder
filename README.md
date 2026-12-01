@@ -22,7 +22,7 @@ This repository distributes zero copyrighted game assets, zero Steam binaries, z
 <table>
   <tr>
     <td align="center">
-      <img src="docs/hud_v120_preview.png" alt="C:Ep v1.20 Pixel HUD Rework Preview" />
+      <img src="docs/hud_v120_sheet.png" alt="C:Ep v1.20 Pixel HUD Rework Sheet" />
       <br />
       <sub>v1.20 touch HUD sprite atlas, transparent rings, dynamic hand-swap, and 9-slice top tiles (Black / White / #FF690B).</sub>
     </td>
